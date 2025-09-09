@@ -3,14 +3,14 @@
 name: Check Links
 
 on:
-  repository_dispatch:
-  workflow_dispatch:
+  repository_dispatch: null
+  workflow_dispatch: null
   schedule:
     - cron: '0 9 * * 1' # Mondays at 9am UTC
 
 jobs:
   linkChecker:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
 
@@ -20,7 +20,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
         with:
-          args: --verbose --no-progress './**/*.md' --accept 200,201,204,206,401,403,406,429,999 --exclude-path './Templates'
+          args: --verbose --no-progress './**/*.md' --accept 
+            200,201,204,206,401,403,406,429,999 --exclude-path './Templates'
 
       - name: Create Issue From File
         if: env.lychee_exit_code != 0
